@@ -29,8 +29,12 @@ class ZipWorker(QObject):
     finished = Signal(object)
     failed = Signal(str)
 
-    def __init__(self, operation) -> None:
+    def __init__(self, operation=None) -> None:
         super().__init__()
+        self.operation = operation
+        self._cancelled = False
+
+    def set_operation(self, operation) -> None:
         self.operation = operation
         self._cancelled = False
 
@@ -41,6 +45,8 @@ class ZipWorker(QObject):
         return self._cancelled
 
     def run(self) -> None:
+        if self.operation is None:
+            return
         try:
             result = self.operation(progress=self.progress.emit, cancelled=self.is_cancelled)
             self.finished.emit(result)
@@ -53,6 +59,7 @@ class ZipPage(QWidget):
         super().__init__()
         self._thread: QThread | None = None
         self._worker: ZipWorker | None = None
+        self._busy = False
 
         layout = QVBoxLayout(self)
         layout.setContentsMargins(18, 18, 18, 18)
@@ -61,6 +68,12 @@ class ZipPage(QWidget):
         sections.addTab(self._build_maker(), "ZIP Maker")
         sections.addTab(self._build_extractor(), "ZIP Extractor")
         layout.addWidget(sections)
+
+        self._current_progress: QProgressBar | None = None
+        self._current_status: QLabel | None = None
+        self._current_cancel_button: QPushButton | None = None
+        self._current_workflow: str | None = None
+        self._ensure_worker()
 
     def _build_maker(self) -> QWidget:
         page = QWidget()
@@ -314,7 +327,7 @@ class ZipPage(QWidget):
             progress,
             cancelled,
         )
-        self._begin_operation(operation, self.maker_progress, self.maker_status, self.maker_cancel)
+        self._begin_operation(operation, self.maker_progress, self.maker_status, self.maker_cancel, "maker")
 
     def _start_extractor(self) -> None:
         archive_text = self.extract_archive.text().strip()
@@ -353,53 +366,111 @@ class ZipPage(QWidget):
             progress,
             cancelled,
         )
-        self._begin_operation(operation, self.extract_progress, self.extract_status, self.extract_cancel)
+        self._begin_operation(operation, self.extract_progress, self.extract_status, self.extract_cancel, "extractor")
 
-    def _begin_operation(self, operation, progress: QProgressBar, status: QLabel, cancel_button: QPushButton) -> None:
+    def _ensure_worker(self) -> None:
         if self._thread is not None:
             return
+        self._thread = QThread(self)
+        self._worker = ZipWorker()
+        self._worker.moveToThread(self._thread)
+        self._thread.started.connect(self._worker.run)
+        self._thread.finished.connect(self._thread_finished)
+        self._worker.progress.connect(self._on_progress)
+        self._worker.finished.connect(self._operation_finished)
+        self._worker.failed.connect(self._operation_failed)
 
+    def _begin_operation(self, operation, progress: QProgressBar, status: QLabel, cancel_button: QPushButton, workflow: str) -> None:
+        if self._busy:
+            return
+        if self._thread is None or self._worker is None:
+            self._ensure_worker()
+        if self._thread is None or self._worker is None:
+            return
+
+        self._busy = True
+        self._current_progress = progress
+        self._current_status = status
+        self._current_cancel_button = cancel_button
+        self._current_workflow = workflow
         progress.setValue(0)
         status.setText("Processing")
         cancel_button.setEnabled(True)
         self.maker_start.setEnabled(False)
         self.extract_start.setEnabled(False)
 
-        self._thread = QThread(self)
-        self._worker = ZipWorker(operation)
-        self._worker.moveToThread(self._thread)
-        self._thread.started.connect(self._worker.run)
-        self._worker.progress.connect(progress.setValue)
-        self._worker.progress.connect(lambda value, message: status.setText(message))
-        self._worker.finished.connect(lambda result: self._operation_finished(status, cancel_button, str(result)))
-        self._worker.failed.connect(lambda message: self._operation_failed(status, cancel_button, message))
-        self._worker.finished.connect(self._thread.quit)
-        self._worker.failed.connect(self._thread.quit)
-        self._thread.finished.connect(self._clear_thread)
+        self._worker.set_operation(operation)
         self._thread.start()
+
+    def _on_progress(self, value: int, message: str) -> None:
+        if self._current_progress:
+            self._current_progress.setValue(value)
+        if self._current_status:
+            self._current_status.setText(message)
 
     def _cancel_operation(self) -> None:
         if self._worker:
             self._worker.cancel()
 
-    def _operation_finished(self, status: QLabel, cancel_button: QPushButton, result: str) -> None:
-        status.setText("Completed: " + result)
-        cancel_button.setEnabled(False)
+    def _thread_finished(self) -> None:
+        self._busy = False
+
+    def _operation_finished(self, result: object) -> None:
+        status = self._current_status
+        cancel_button = self._current_cancel_button
+        workflow = self._current_workflow
+        if status:
+            status.setText("Completed: " + str(result))
+        if cancel_button:
+            cancel_button.setEnabled(False)
         self.maker_start.setEnabled(True)
         self.extract_start.setEnabled(True)
-        QMessageBox.information(self, "Completed", status.text())
-
-    def _operation_failed(self, status: QLabel, cancel_button: QPushButton, message: str) -> None:
-        status.setText("Failed: " + message)
-        cancel_button.setEnabled(False)
-        self.maker_start.setEnabled(True)
-        self.extract_start.setEnabled(True)
-        QMessageBox.critical(self, "Operation Failed", message)
-
-    def _clear_thread(self) -> None:
-        if self._worker:
-            self._worker.deleteLater()
         if self._thread:
-            self._thread.deleteLater()
-        self._worker = None
-        self._thread = None
+            self._thread.quit()
+
+        if workflow == "maker":
+            QMessageBox.information(self, "Creation Complete", "ZIP creation completed successfully.")
+            self._reset_maker()
+        elif workflow == "extractor":
+            QMessageBox.information(self, "Extraction Complete", "ZIP extraction completed successfully.")
+            self._reset_extractor()
+
+    def _operation_failed(self, message: str) -> None:
+        status = self._current_status
+        cancel_button = self._current_cancel_button
+        if status:
+            status.setText("Failed: " + message)
+        if cancel_button:
+            cancel_button.setEnabled(False)
+        self.maker_start.setEnabled(True)
+        self.extract_start.setEnabled(True)
+        if self._thread:
+            self._thread.quit()
+
+    def _reset_maker(self) -> None:
+        self.maker_list.clear()
+        self.maker_output_dir.clear()
+        self.maker_filename.clear()
+        self.compression.setCurrentText("Medium")
+        self.password_enabled.setChecked(False)
+        self.maker_password.clear()
+        self.maker_password_confirm.clear()
+        self.maker_progress.setValue(0)
+        self.maker_status.setText("Ready")
+        self.maker_cancel.setEnabled(False)
+
+    def _reset_extractor(self) -> None:
+        self.extract_archive.clear()
+        self.extract_destination.clear()
+        self.extract_password.clear()
+        self.extract_progress.setValue(0)
+        self.extract_status.setText("Ready")
+        self.extract_cancel.setEnabled(False)
+
+    def closeEvent(self, event) -> None:
+        if self._worker:
+            self._worker.cancel()
+        if self._thread:
+            self._thread.quit()
+            self._thread.wait(3000)
+        super().closeEvent(event)
