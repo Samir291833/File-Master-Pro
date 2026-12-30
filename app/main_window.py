@@ -2,6 +2,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QMainWindow, QTabWidget
 
 from app.modules.zip_tools.ui.zip_page import ZipPage
+from app.modules.file_sorter.ui.file_sorter_page import FileSorterPage
 
 
 class MainWindow(QMainWindow):
@@ -13,9 +14,9 @@ class MainWindow(QMainWindow):
         tabs = QTabWidget()
         tabs.setDocumentMode(True)
         tabs.addTab(ZipPage(), "ZIP Tools")
+        tabs.addTab(FileSorterPage(), "File Sorter")
 
         for name in (
-            "File Sorter",
             "File Converter",
             "OCR",
             "File Cleaner",
