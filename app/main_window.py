@@ -6,6 +6,7 @@ from app.modules.file_sorter.ui.file_sorter_page import FileSorterPage
 from app.modules.file_converter.ui.file_converter_page import FileConverterPage
 from app.modules.ocr.ui.ocr_page import OCRPage
 from app.modules.file_cleaner.ui.file_cleaner_page import FileCleanerPage
+from app.modules.qr_code_generator.ui.qr_code_page import QRCodePage
 
 
 class MainWindow(QMainWindow):
@@ -21,9 +22,9 @@ class MainWindow(QMainWindow):
         tabs.addTab(FileConverterPage(), "File Converter")
         tabs.addTab(OCRPage(), "OCR")
         tabs.addTab(FileCleanerPage(), "File Cleaner")
+        tabs.addTab(QRCodePage(), "QR Code Generator")
 
         for name in (
-            "QR Code",
             "PDF Toolkit",
             "Image Toolkit",
             "Settings",
