@@ -5,6 +5,7 @@ from app.modules.zip_tools.ui.zip_page import ZipPage
 from app.modules.file_sorter.ui.file_sorter_page import FileSorterPage
 from app.modules.file_converter.ui.file_converter_page import FileConverterPage
 from app.modules.ocr.ui.ocr_page import OCRPage
+from app.modules.file_cleaner.ui.file_cleaner_page import FileCleanerPage
 
 
 class MainWindow(QMainWindow):
@@ -19,9 +20,9 @@ class MainWindow(QMainWindow):
         tabs.addTab(FileSorterPage(), "File Sorter")
         tabs.addTab(FileConverterPage(), "File Converter")
         tabs.addTab(OCRPage(), "OCR")
+        tabs.addTab(FileCleanerPage(), "File Cleaner")
 
         for name in (
-            "File Cleaner",
             "QR Code",
             "PDF Toolkit",
             "Image Toolkit",

@@ -70,11 +70,28 @@ OCR is implemented and provides:
 - TXT, PDF, and DOCX output formats.
 - Progress, cancellation, completion notifications, and readable errors.
 
+### File Cleaner
+
+File Cleaner is implemented and provides:
+
+- Directory selection and non-destructive scanning.
+- Temporary-file, duplicate-file, age, size, and empty-directory criteria.
+- SHA-256 exact duplicate identification.
+- Custom temporary-file patterns in addition to built-in patterns.
+- A selectable results table with full path, type, size, category, and modified date.
+- Search and category filtering.
+- Select All, Clear Selection, and Select Duplicates actions.
+- Direct cleaning through the Windows Recycle Bin.
+- Separate retained-files folders that preserve directory structure.
+- CSV export for reviewable scan results.
+- Background processing, cancellation, confirmation, and cleaning reports.
+
+The separate-retained-folder mode leaves the source directory untouched. Direct cleaning moves confirmed selected files to the Windows Recycle Bin, allowing recovery through Windows rather than application-level rollback.
+
 ## Planned Modules
 
 The following modules are represented in the application navigation but are not yet implemented:
 
-- File Cleaner
 - QR Code Generator
 - PDF Toolkit
 - Image Toolkit
@@ -94,6 +111,7 @@ The following modules are represented in the application navigation but are not 
 - **Media Processing:** FFmpeg
 - **OCR Engine:** Tesseract OCR 5.4.0
 - **OCR Preprocessing:** OpenCV Headless and NumPy
+- **Safe Deletion:** Send2Trash 2.2.0
 - **Automated Testing:** pytest 9.2.0
 - **Target Platform:** Windows
 
@@ -112,6 +130,7 @@ Python dependencies are listed in `requirements.txt` and divided by application 
 - Core application: PySide6 and pyzipper.
 - File Converter: Pillow, PyMuPDF, pypdf, python-docx, reportlab, and Beautiful Soup.
 - OCR: pytesseract, OpenCV Headless, and NumPy.
+- File Cleaner: Send2Trash.
 - Testing: pytest.
 
 Install all Python packages from the `main/` repository root:
@@ -225,6 +244,19 @@ Conversion output is written to a separate file and never silently overwrites an
 
 For PDF input, all pages are processed in sequence. Extracted text appears in the preview and is saved only after a successful extraction.
 
+## How to Use File Cleaner
+
+1. Open the **File Cleaner** tab.
+2. Select the directory to scan.
+3. Enable temporary files, duplicates, old files, large files, and/or empty directories.
+4. Add comma-separated custom temporary patterns if needed.
+5. Select **Scan Directory** and review the results.
+6. Search or filter results, deselect items that should be retained, or use the bulk selection actions.
+7. Choose direct Recycle Bin cleaning or create a separate retained-files folder.
+8. Select **Clean Selected** and confirm the operation.
+
+Direct cleaning moves only selected files or empty directories to the Windows Recycle Bin. The separate-folder option copies every unselected file while preserving the original directory structure and leaves the source untouched.
+
 ## How to Use ZIP Tools
 
 ### Create an archive
@@ -255,7 +287,7 @@ Run the complete test suite with:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The suite covers ZIP archives, File Sorter behavior, File Converter format detection, text and image conversion, PDF text and page output, LibreOffice document conversion, FFmpeg audio conversion, MKV audio extraction, unsupported combinations, overwrite protection, tool availability, and missing sources.
+The suite covers ZIP archives, File Sorter behavior, File Converter format detection, text and image conversion, PDF text and page output, LibreOffice document conversion, FFmpeg audio conversion, MKV audio extraction, unsupported combinations, overwrite protection, tool availability, OCR input/output, and File Cleaner duplicate, temporary, size, age, empty-directory, CSV, retained-folder, and Recycle Bin behavior.
 
 ## Project Structure
 
@@ -278,7 +310,10 @@ main/
 │   │   ├── file_converter/
 │   │   │   ├── ui/
 │   │   │   └── services/
-│   │   └── ocr/
+│   │   ├── ocr/
+│   │   │   ├── ui/
+│   │   │   └── services/
+│   │   └── file_cleaner/
 │   │       ├── ui/
 │   │       └── services/
 │   ├── shared/
@@ -289,13 +324,14 @@ main/
         ├── zip_tools/
         ├── file_sorter/
         ├── file_converter/
-        └── ocr/
+        ├── ocr/
+        └── file_cleaner/
 ```
 
 ## Development Status
 
-**Current Stage:** Application Foundation, ZIP Tools, File Sorter, File Converter, and OCR
+**Current Stage:** Application Foundation, ZIP Tools, File Sorter, File Converter, OCR, and File Cleaner
 
-The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, OCR, background processing, file safety checks, and automated module tests are implemented and verified.
+The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, OCR, File Cleaner, background processing, file safety checks, and automated module tests are implemented and verified.
 
 Remaining utility modules will be developed and tested incrementally.

@@ -15,5 +15,8 @@ pytesseract==0.3.13
 opencv-python-headless==5.1.0.95
 numpy==2.6.0
 
+# File Cleaner
+Send2Trash==2.2.0
+
 # Testing
 pytest==9.2.0
