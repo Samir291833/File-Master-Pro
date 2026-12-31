@@ -57,11 +57,23 @@ File Converter is implemented and provides:
 
 The installed external-tool requirement is Windows-native FFmpeg and LibreOffice. The implementation also uses Pillow, PyMuPDF, pypdf, python-docx, reportlab, and Beautiful Soup as Python libraries.
 
+### OCR
+
+OCR is implemented and provides:
+
+- Image OCR for PNG, JPG, JPEG, BMP, TIFF, and WebP files.
+- Multipage PDF OCR.
+- English, Spanish, French, German, and Japanese language selection.
+- Optional automatic language heuristics.
+- Optional image preprocessing for improved recognition.
+- Extracted-text preview before saving.
+- TXT, PDF, and DOCX output formats.
+- Progress, cancellation, completion notifications, and readable errors.
+
 ## Planned Modules
 
 The following modules are represented in the application navigation but are not yet implemented:
 
-- OCR
 - File Cleaner
 - QR Code Generator
 - PDF Toolkit
@@ -80,6 +92,8 @@ The following modules are represented in the application navigation but are not 
 - **Image and PDF Processing:** Pillow, PyMuPDF
 - **HTML Processing:** Beautiful Soup
 - **Media Processing:** FFmpeg
+- **OCR Engine:** Tesseract OCR 5.4.0
+- **OCR Preprocessing:** OpenCV Headless and NumPy
 - **Automated Testing:** pytest 9.2.0
 - **Target Platform:** Windows
 
@@ -97,6 +111,7 @@ Python dependencies are listed in `requirements.txt` and divided by application 
 
 - Core application: PySide6 and pyzipper.
 - File Converter: Pillow, PyMuPDF, pypdf, python-docx, reportlab, and Beautiful Soup.
+- OCR: pytesseract, OpenCV Headless, and NumPy.
 - Testing: pytest.
 
 Install all Python packages from the `main/` repository root:
@@ -107,7 +122,7 @@ Install all Python packages from the `main/` repository root:
 
 ### External System Programs
 
-LibreOffice and FFmpeg are external Windows programs. They are not Python packages and are not listed in `requirements.txt`.
+LibreOffice, FFmpeg, and Tesseract OCR are external Windows programs. They are not Python packages and are not listed in `requirements.txt`.
 
 #### LibreOffice
 
@@ -134,9 +149,21 @@ winget install Gyan.FFmpeg
 
 The application detects FFmpeg through `PATH` and the installed WinGet package location. Media conversion is unavailable when FFmpeg cannot be found.
 
+#### Tesseract OCR
+
+Tesseract OCR is required for image and PDF text extraction.
+
+Install it with Winget:
+
+```powershell
+winget install UB-Mannheim.TesseractOCR
+```
+
+The application also expects trained language data for the selected OCR language. This project uses English, Spanish, French, German, and Japanese language data. OCR is unavailable when Tesseract or the required traineddata files cannot be found.
+
 ### Feature Availability
 
-FFmpeg and LibreOffice are not required to start the application or use ZIP Tools and File Sorter. They are needed only for the corresponding File Converter operations.
+FFmpeg and LibreOffice are not required to start the application or use ZIP Tools and File Sorter. Tesseract OCR is needed only for OCR operations. Each external program is required only by its corresponding module or conversion family.
 
 ## Installation
 
@@ -144,7 +171,7 @@ From the `main/` repository root:
 
 1. Create or activate the existing `.venv` environment.
 2. Install the Python requirements.
-3. Install LibreOffice and/or FFmpeg only if the related conversion features are needed.
+3. Install LibreOffice, FFmpeg, and/or Tesseract only if the related module features are needed.
 4. Launch the application.
 
 ```powershell
@@ -184,6 +211,19 @@ Copy mode leaves the source directory unchanged. Existing copy destinations requ
 7. Review the completion or error message. Successful conversion automatically resets the page.
 
 Conversion output is written to a separate file and never silently overwrites an existing output.
+
+## How to Use OCR
+
+1. Open the **OCR** tab.
+2. Select one PNG, JPG, JPEG, BMP, TIFF, WebP, or PDF file.
+3. Choose English, Spanish, French, German, or Japanese.
+4. Optionally enable automatic language detection.
+5. Optionally enable image preprocessing.
+6. Choose TXT, PDF, or DOCX output.
+7. Choose the Save File destination.
+8. Select **Extract Text**.
+
+For PDF input, all pages are processed in sequence. Extracted text appears in the preview and is saved only after a successful extraction.
 
 ## How to Use ZIP Tools
 
@@ -235,7 +275,10 @@ main/
 │   │   ├── file_sorter/
 │   │   │   ├── ui/
 │   │   │   └── services/
-│   │   └── file_converter/
+│   │   ├── file_converter/
+│   │   │   ├── ui/
+│   │   │   └── services/
+│   │   └── ocr/
 │   │       ├── ui/
 │   │       └── services/
 │   ├── shared/
@@ -245,13 +288,14 @@ main/
     └── modules/
         ├── zip_tools/
         ├── file_sorter/
-        └── file_converter/
+        ├── file_converter/
+        └── ocr/
 ```
 
 ## Development Status
 
-**Current Stage:** Application Foundation, ZIP Tools, File Sorter, and File Converter
+**Current Stage:** Application Foundation, ZIP Tools, File Sorter, File Converter, and OCR
 
-The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, background processing, file safety checks, and automated module tests are implemented and verified.
+The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, OCR, background processing, file safety checks, and automated module tests are implemented and verified.
 
 Remaining utility modules will be developed and tested incrementally.
