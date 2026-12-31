@@ -76,17 +76,80 @@ The following modules are represented in the application navigation but are not 
 - **Application Type:** Native Windows desktop application
 - **GUI Framework:** PySide6 6.12.1
 - **Password-Protected ZIP Library:** pyzipper 0.4.0
+- **Document Processing:** LibreOffice, python-docx, reportlab, pypdf
+- **Image and PDF Processing:** Pillow, PyMuPDF
+- **HTML Processing:** Beautiful Soup
+- **Media Processing:** FFmpeg
 - **Automated Testing:** pytest 9.2.0
 - **Target Platform:** Windows
 
-`requirements.txt` remains empty during the initial development stage. Development dependencies are installed directly in the project virtual environment.
+## Requirements
+
+### Python Environment
+
+- Python 3.15 or newer.
+- A Windows virtual environment in `main/.venv`.
+- Windows 10 or Windows 11.
+
+### Python Packages
+
+Python dependencies are listed in `requirements.txt` and divided by application area:
+
+- Core application: PySide6 and pyzipper.
+- File Converter: Pillow, PyMuPDF, pypdf, python-docx, reportlab, and Beautiful Soup.
+- Testing: pytest.
+
+Install all Python packages from the `main/` repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+### External System Programs
+
+LibreOffice and FFmpeg are external Windows programs. They are not Python packages and are not listed in `requirements.txt`.
+
+#### LibreOffice
+
+LibreOffice is required for document conversions involving DOC, DOCX, ODT, RTF, PDF, TXT, and HTML.
+
+- Download: https://www.libreoffice.org/download/download/
+- Default detected location:
+
+```text
+C:\Program Files\LibreOffice\program\soffice.exe
+```
+
+Document conversion is unavailable when LibreOffice cannot be found.
+
+#### FFmpeg
+
+FFmpeg is required for audio and video conversions, including MP3, WAV, FLAC, AAC, M4A, OGG, OPUS, MP4, MKV, AVI, MOV, WEBM, MPG, MPEG, and GIF operations.
+
+Install it with Winget:
+
+```powershell
+winget install Gyan.FFmpeg
+```
+
+The application detects FFmpeg through `PATH` and the installed WinGet package location. Media conversion is unavailable when FFmpeg cannot be found.
+
+### Feature Availability
+
+FFmpeg and LibreOffice are not required to start the application or use ZIP Tools and File Sorter. They are needed only for the corresponding File Converter operations.
 
 ## Installation
 
-From the `main/` repository root, use the existing project virtual environment:
+From the `main/` repository root:
+
+1. Create or activate the existing `.venv` environment.
+2. Install the Python requirements.
+3. Install LibreOffice and/or FFmpeg only if the related conversion features are needed.
+4. Launch the application.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install PySide6==6.12.1 pyzipper==0.4.0 pytest==9.2.0
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe main.py
 ```
 
 ## How to Run
