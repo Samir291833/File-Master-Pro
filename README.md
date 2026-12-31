@@ -39,11 +39,28 @@ File Sorter is implemented and provides:
 
 In copy mode with category folders enabled, only category folders and their files appear in the organized copy; original root-file duplicates are not retained there.
 
+### File Converter
+
+File Converter is implemented and provides:
+
+- A single-file input workflow with detected-format display.
+- Format-specific output options.
+- Native Save File dialogs and overwrite confirmation.
+- Document conversion through LibreOffice.
+- Text, HTML, DOCX, PDF, ODT, RTF, and PDF text workflows.
+- Image conversion through Pillow.
+- PDF page rendering to PNG or JPG through PyMuPDF.
+- Audio and video conversion through FFmpeg.
+- MKV, MP4, AVI, MOV, WEBM, MPG, GIF, MP3, and WAV media workflows where supported.
+- Background processing, cancellation, progress, completion popups, and automatic reset.
+- Clear errors for missing FFmpeg, missing LibreOffice, unsupported combinations, corrupt files, and failed output writes.
+
+The installed external-tool requirement is Windows-native FFmpeg and LibreOffice. The implementation also uses Pillow, PyMuPDF, pypdf, python-docx, reportlab, and Beautiful Soup as Python libraries.
+
 ## Planned Modules
 
 The following modules are represented in the application navigation but are not yet implemented:
 
-- File Converter
 - OCR
 - File Cleaner
 - QR Code Generator
@@ -93,6 +110,18 @@ From the repository root:
 
 Copy mode leaves the source directory unchanged. Existing copy destinations require confirmation before replacement.
 
+## How to Use File Converter
+
+1. Open the **File Converter** tab.
+2. Select one input file.
+3. Review the detected format.
+4. Choose one of the compatible output formats.
+5. Choose the destination and filename with **Choose Save File**.
+6. Select **Convert File**.
+7. Review the completion or error message. Successful conversion automatically resets the page.
+
+Conversion output is written to a separate file and never silently overwrites an existing output.
+
 ## How to Use ZIP Tools
 
 ### Create an archive
@@ -123,7 +152,7 @@ Run the complete test suite with:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The suite covers archive creation and extraction, compression settings, encrypted archives, incorrect passwords, invalid ZIP files, duplicate entries, overwrites, ZIP Slip protection, missing sources, cancellation cleanup, File Sorter copy/move behavior, sorting methods, category folders, duplicate names, and destination safety.
+The suite covers ZIP archives, File Sorter behavior, File Converter format detection, text and image conversion, PDF text and page output, LibreOffice document conversion, FFmpeg audio conversion, MKV audio extraction, unsupported combinations, overwrite protection, tool availability, and missing sources.
 
 ## Project Structure
 
@@ -140,7 +169,10 @@ main/
 │   │   ├── zip_tools/
 │   │   │   ├── ui/
 │   │   │   └── services/
-│   │   └── file_sorter/
+│   │   ├── file_sorter/
+│   │   │   ├── ui/
+│   │   │   └── services/
+│   │   └── file_converter/
 │   │       ├── ui/
 │   │       └── services/
 │   ├── shared/
@@ -149,13 +181,14 @@ main/
 └── tests/
     └── modules/
         ├── zip_tools/
-        └── file_sorter/
+        ├── file_sorter/
+        └── file_converter/
 ```
 
 ## Development Status
 
-**Current Stage:** Application Foundation, ZIP Tools, and File Sorter
+**Current Stage:** Application Foundation, ZIP Tools, File Sorter, and File Converter
 
-The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, background processing, file safety checks, and automated module tests are implemented and verified.
+The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, background processing, file safety checks, and automated module tests are implemented and verified.
 
 Remaining utility modules will be developed and tested incrementally.

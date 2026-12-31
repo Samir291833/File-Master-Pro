@@ -3,6 +3,7 @@ from PySide6.QtWidgets import QLabel, QMainWindow, QTabWidget
 
 from app.modules.zip_tools.ui.zip_page import ZipPage
 from app.modules.file_sorter.ui.file_sorter_page import FileSorterPage
+from app.modules.file_converter.ui.file_converter_page import FileConverterPage
 
 
 class MainWindow(QMainWindow):
@@ -15,9 +16,9 @@ class MainWindow(QMainWindow):
         tabs.setDocumentMode(True)
         tabs.addTab(ZipPage(), "ZIP Tools")
         tabs.addTab(FileSorterPage(), "File Sorter")
+        tabs.addTab(FileConverterPage(), "File Converter")
 
         for name in (
-            "File Converter",
             "OCR",
             "File Cleaner",
             "QR Code",
