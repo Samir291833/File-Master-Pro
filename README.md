@@ -113,7 +113,7 @@ LibreOffice and FFmpeg are external Windows programs. They are not Python packag
 
 LibreOffice is required for document conversions involving DOC, DOCX, ODT, RTF, PDF, TXT, and HTML.
 
-- Download: https://www.libreoffice.org/download/download/
+- Download: https://www.libreoffice.org/download/
 - Default detected location:
 
 ```text
