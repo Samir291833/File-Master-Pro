@@ -21,5 +21,8 @@ Send2Trash==2.2.0
 # QR Code Generator
 qrcode[pil]==8.3.1
 
+# PDF Toolkit
+pikepdf==10.21.0
+
 # Testing
 pytest==9.2.0

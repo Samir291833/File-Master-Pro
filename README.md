@@ -101,11 +101,24 @@ File Cleaner is implemented and provides:
 
 The separate-retained-folder mode leaves the source directory untouched. Direct cleaning moves confirmed selected files to the Windows Recycle Bin, allowing recovery through Windows rather than application-level rollback.
 
+### PDF Toolkit
+
+PDF Toolkit is implemented and provides:
+
+- Merge multiple PDFs in a user-defined drag-and-drop order.
+- Split PDFs into multiple page ranges, clip ranges to existing pages, and collect unassigned pages separately.
+- Rotate selected pages by 90°, 180°, or 270°.
+- Extract selected pages in original document order.
+- Reorder pages using draggable visual thumbnails with page dimensions and rotation details.
+- Lossless PDF optimization and optional raster-based size reduction with a target-size report.
+- Increase file size to a requested target by appending valid trailing whitespace without changing PDF content.
+- Open password-protected PDFs with a supplied password.
+- Preserve source files, report output sizes, and warn when raster compression may affect selectable content.
+
 ## Planned Modules
 
 The following modules are represented in the application navigation but are not yet implemented:
 
-- PDF Toolkit
 - Image Toolkit
 - General Settings
 - Help
@@ -125,6 +138,7 @@ The following modules are represented in the application navigation but are not 
 - **OCR Preprocessing:** OpenCV Headless and NumPy
 - **Safe Deletion:** Send2Trash 2.2.0
 - **QR Generation:** qrcode 8.3.1 with Pillow support
+- **PDF Optimization:** pikepdf 10.21.0
 - **Automated Testing:** pytest 9.2.0
 - **Target Platform:** Windows
 
@@ -145,6 +159,7 @@ Python dependencies are listed in `requirements.txt` and divided by application 
 - OCR: pytesseract, OpenCV Headless, and NumPy.
 - File Cleaner: Send2Trash.
 - QR Code Generator: qrcode with Pillow support.
+- PDF Toolkit: pypdf, PyMuPDF, and pikepdf.
 - Testing: pytest.
 
 Install all Python packages from the `main/` repository root:
@@ -284,6 +299,20 @@ Direct cleaning moves only selected files or empty directories to the Windows Re
 
 Custom non-square canvases center a square QR code on a white background; the code itself is not distorted.
 
+## How to Use PDF Toolkit
+
+Open the **PDF Toolkit** tab and choose one of the seven operation tabs:
+
+- **Merge:** Add at least two PDFs, drag them into the desired sequence, choose an output, and merge.
+- **Split:** Enter page ranges such as `1-5, 10-15`; ranges are 1-based, clipped at the actual page count, and remaining pages are saved separately when any remain.
+- **Rotate:** Enter selected pages/ranges and choose 90°, 180°, or 270°.
+- **Extract Pages:** Enter pages/ranges; the output follows their original document order.
+- **Reorder:** Load thumbnails, drag pages into the new order, and save a new PDF.
+- **Compress:** Set a target size and choose Lossless, Balanced, or Smallest. Raster fallback may make page text non-selectable; the resulting size and target status are reported.
+- **Enlarge:** Set a target size. Trailing whitespace increases file size without improving or changing PDF content.
+
+Enter the source password in the shared password field when working with protected documents. Originals remain unchanged, and existing outputs require overwrite confirmation.
+
 ## How to Use ZIP Tools
 
 ### Create an archive
@@ -314,7 +343,7 @@ Run the complete test suite with:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The suite covers ZIP archives, File Sorter behavior, File Converter format detection, text and image conversion, PDF text and page output, LibreOffice document conversion, FFmpeg audio conversion, MKV audio extraction, unsupported combinations, overwrite protection, tool availability, OCR input/output, File Cleaner duplicate, temporary, size, age, empty-directory, CSV, retained-folder, and Recycle Bin behavior, plus QR URL validation, output sizing, styles, logo handling, quiet-zone validation, and scan decoding.
+The suite covers ZIP archives, File Sorter behavior, File Converter format detection and conversions, OCR input/output, File Cleaner criteria and cleanup modes, QR generation and scan decoding, and PDF merging, splitting, page operations, thumbnails, password handling, compression, enlargement, and output safety.
 
 ## Project Structure
 
@@ -340,10 +369,13 @@ main/
 │   │   ├── ocr/
 │   │   │   ├── ui/
 │   │   │   └── services/
-│   │   └── file_cleaner/
-│   │       ├── ui/
-│   │       └── services/
-│   │   └── qr_code_generator/
+│   │   ├── file_cleaner/
+│   │   │   ├── ui/
+│   │   │   └── services/
+│   │   ├── qr_code_generator/
+│   │   │   ├── ui/
+│   │   │   └── services/
+│   │   └── pdf_toolkit/
 │   │       ├── ui/
 │   │       └── services/
 │   ├── shared/
@@ -356,13 +388,14 @@ main/
         ├── file_converter/
         ├── ocr/
         ├── file_cleaner/
-        └── qr_code_generator/
+        ├── qr_code_generator/
+        └── pdf_toolkit/
 ```
 
 ## Development Status
 
-**Current Stage:** Application Foundation, ZIP Tools, File Sorter, File Converter, OCR, File Cleaner, and QR Code Generator
+**Current Stage:** Application Foundation, ZIP Tools, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, and PDF Toolkit
 
-The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, background processing, file safety checks, and automated module tests are implemented and verified.
+The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, PDF Toolkit, background processing, file safety checks, and automated module tests are implemented and verified.
 
 Remaining utility modules will be developed and tested incrementally.
