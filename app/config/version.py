@@ -1,0 +1,3 @@
+APP_NAME = "File Master Pro"
+APP_VERSION = "1.0"
+APP_DISPLAY_NAME = f"{APP_NAME} v{APP_VERSION}"

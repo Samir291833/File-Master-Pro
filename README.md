@@ -1,4 +1,4 @@
-# File Master Pro (MUFIM)
+# File Master Pro v1.0 (MUFIM)
 
 **Multi Utility File Interface Manager**
 
@@ -10,7 +10,7 @@ The goal is to provide users with a single, convenient application for managing,
 
 ### ZIP Tools
 
-ZIP Tools is currently the functional module. It provides:
+ZIP Tools is implemented and provides:
 
 - ZIP Maker for individual files and folders.
 - Multiple file and folder selections with individual removal and clear-all controls.
@@ -129,13 +129,19 @@ Image Toolkit is implemented and provides:
 - Collision-safe output names, staging, atomic replacement, and per-file success or failure reporting.
 - Transparent-to-JPEG compositing with a configurable background color.
 
+### Help & Documentation
+
+Help & Documentation is implemented and provides:
+
+- A concise File Master Pro v1.0 overview.
+- Separate guides for every implemented module.
+- Practical step-by-step instructions for each supported operation.
+- Frequently Asked Questions with verified application behavior.
+- A developer contact invitation without exposing personal contact details.
+
 ## Planned Modules
 
-The following modules are represented in the application navigation but are not yet implemented:
-
-- General Settings
-- Help
-- Documentation
+There are no planned utility modules remaining for v1.0.
 
 ## Technology Stack
 
@@ -160,7 +166,7 @@ The following modules are represented in the application navigation but are not 
 ### Python Environment
 
 - Python 3.15 or newer.
-- A Windows virtual environment in `main/.venv`.
+- A Windows virtual environment in `Main/.venv`.
 - Windows 10 or Windows 11.
 
 ### Python Packages
@@ -173,9 +179,10 @@ Python dependencies are listed in `requirements.txt` and divided by application 
 - File Cleaner: Send2Trash.
 - QR Code Generator: qrcode with Pillow support.
 - PDF Toolkit: pypdf, PyMuPDF, and pikepdf.
+- Image Toolkit: shares Pillow with File Converter and QR Code Generator.
 - Testing: pytest.
 
-Install all Python packages from the `main/` repository root:
+Install all Python packages from the `Main/` repository root:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -228,7 +235,7 @@ FFmpeg and LibreOffice are not required to start the application or use ZIP Tool
 
 ## Installation
 
-From the `main/` repository root:
+From the `Main/` repository root:
 
 1. Create or activate the existing `.venv` environment.
 2. Install the Python requirements.
@@ -332,9 +339,22 @@ Enter the source password in the shared password field when working with protect
 2. Choose Resize, Crop, Compress, Enlarge, Convert, or Rotate / Flip.
 3. Set the operation-specific dimensions, crop area, target size, output format, quality, or rotation options.
 4. Select an output directory and review the preview for Crop operations.
-5. Select **Process Images** to run the batch in the background.
+5. Select **Process Batch** to run the batch in the background.
 
 Original files remain unchanged. JPEG conversion composites transparent pixels over the configured background color. Resize and crop outputs use the existing file format unless another output format is selected. Per-file results report success, failure, output size, and target-size status.
+
+## How to Use Help & Documentation
+
+1. Open the **Help & Documentation** tab.
+2. Scroll vertically through the complete documentation page.
+3. Read the sections in this order:
+   - About File Master Pro
+   - Module Guides
+   - Frequently Asked Questions
+   - Contact the Developer
+4. Use the module guides to confirm supported formats, required tools, output locations, and step-by-step workflows.
+
+The Help & Documentation section explains end-user workflows and contains no developer configuration or technical architecture details.
 
 ## How to Use ZIP Tools
 
@@ -366,18 +386,20 @@ Run the complete test suite with:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The suite covers ZIP archives, File Sorter behavior, File Converter format detection and conversions, OCR input/output, File Cleaner criteria and cleanup modes, QR generation and scan decoding, PDF merging, splitting, page operations, thumbnails, password handling, compression, enlargement, output safety, and Image Toolkit resize, crop, conversion, metadata, compression, enlargement, and batch-result behavior.
+The suite covers ZIP archives, File Sorter behavior, File Converter format detection and conversions, OCR input/output, File Cleaner criteria and cleanup modes, QR generation and scan decoding, PDF merging, splitting, page operations, thumbnails, password handling, compression, enlargement, output safety, Image Toolkit resize, crop, conversion, metadata, compression, enlargement, batch-result behavior, and Help & Documentation navigation and content.
 
 ## Project Structure
 
 ```text
-main/
+Main/
 │
 ├── main.py
 ├── README.md
+├── LICENSE
 ├── requirements.txt
 ├── .gitignore
 ├── app/
+│   ├── __init__.py
 │   ├── main_window.py
 │   ├── modules/
 │   │   ├── zip_tools/
@@ -401,14 +423,16 @@ main/
 │   │   ├── pdf_toolkit/
 │   │   │   ├── ui/
 │   │   │   └── services/
-│   │   └── image_toolkit/
-│   │       ├── ui/
-│   │       └── services/
-│   ├── shared/
-│   ├── resources/
+│   │   ├── image_toolkit/
+│   │   │   ├── ui/
+│   │   │   └── services/
+│   │   └── help_documentation/
+│   │       └── ui/
 │   └── config/
+│       ├── __init__.py
+│       └── version.py
 └── tests/
-    └── modules/
+    ├── modules/
         ├── zip_tools/
         ├── file_sorter/
         ├── file_converter/
@@ -417,12 +441,17 @@ main/
         ├── qr_code_generator/
         ├── pdf_toolkit/
         └── image_toolkit/
+    └── test_help_documentation.py
 ```
 
 ## Development Status
 
-**Current Stage:** Application Foundation, ZIP Tools, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, PDF Toolkit, and Image Toolkit
+**Current Stage:** File Master Pro v1.0
 
-The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, PDF Toolkit, Image Toolkit, background processing, file safety checks, and automated module tests are implemented and verified.
+The application window, horizontal module navigation, all eight utility modules, Help & Documentation, centralized v1.0 version information, background processing, file safety checks, and automated module tests are implemented and verified.
 
-Remaining utility modules will be developed and tested incrementally.
+All planned utility modules and the final Help & Documentation section are complete. The complete suite contains 122 passing tests, native startup and tab smoke checks have passed, and no application-wide General Settings section is included in v1.0.
+
+## Project Closure
+
+File Master Pro v1.0 is finalized. The ZIP, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, PDF Toolkit, Image Toolkit, and Help & Documentation modules have been implemented and verified. No planned modules remain for this version. Future changes should be recorded as post-v1.0 work only.
