@@ -8,6 +8,7 @@ from app.modules.ocr.ui.ocr_page import OCRPage
 from app.modules.file_cleaner.ui.file_cleaner_page import FileCleanerPage
 from app.modules.qr_code_generator.ui.qr_code_page import QRCodePage
 from app.modules.pdf_toolkit.ui.pdf_toolkit_page import PDFToolkitPage
+from app.modules.image_toolkit.ui.image_toolkit_page import ImageToolkitPage
 
 
 class MainWindow(QMainWindow):
@@ -25,9 +26,9 @@ class MainWindow(QMainWindow):
         tabs.addTab(FileCleanerPage(), "File Cleaner")
         tabs.addTab(QRCodePage(), "QR Code Generator")
         tabs.addTab(PDFToolkitPage(), "PDF Toolkit")
+        tabs.addTab(ImageToolkitPage(), "Image Toolkit")
 
         for name in (
-            "Image Toolkit",
             "Settings",
             "Help",
             "Documentation",

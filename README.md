@@ -115,11 +115,24 @@ PDF Toolkit is implemented and provides:
 - Open password-protected PDFs with a supplied password.
 - Preserve source files, report output sizes, and warn when raster compression may affect selectable content.
 
+### Image Toolkit
+
+Image Toolkit is implemented and provides:
+
+- Batch selection of PNG, JPG, JPEG, and WebP images.
+- Resize with exact or aspect-preserving dimensions.
+- Interactive preview cropping with freeform and fixed-aspect selections.
+- Target-size compression with iterative quality reduction and target attainment reporting.
+- Target-size enlargement for PNG and JPEG while preserving the original decoded pixels.
+- Convert, rotate, and horizontal or vertical flip operations.
+- EXIF orientation normalization and optional metadata or color-profile preservation.
+- Collision-safe output names, staging, atomic replacement, and per-file success or failure reporting.
+- Transparent-to-JPEG compositing with a configurable background color.
+
 ## Planned Modules
 
 The following modules are represented in the application navigation but are not yet implemented:
 
-- Image Toolkit
 - General Settings
 - Help
 - Documentation
@@ -313,6 +326,16 @@ Open the **PDF Toolkit** tab and choose one of the seven operation tabs:
 
 Enter the source password in the shared password field when working with protected documents. Originals remain unchanged, and existing outputs require overwrite confirmation.
 
+## How to Use Image Toolkit
+
+1. Open the **Image Toolkit** tab and add one or more PNG, JPG, JPEG, or WebP images.
+2. Choose Resize, Crop, Compress, Enlarge, Convert, or Rotate / Flip.
+3. Set the operation-specific dimensions, crop area, target size, output format, quality, or rotation options.
+4. Select an output directory and review the preview for Crop operations.
+5. Select **Process Images** to run the batch in the background.
+
+Original files remain unchanged. JPEG conversion composites transparent pixels over the configured background color. Resize and crop outputs use the existing file format unless another output format is selected. Per-file results report success, failure, output size, and target-size status.
+
 ## How to Use ZIP Tools
 
 ### Create an archive
@@ -343,7 +366,7 @@ Run the complete test suite with:
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-The suite covers ZIP archives, File Sorter behavior, File Converter format detection and conversions, OCR input/output, File Cleaner criteria and cleanup modes, QR generation and scan decoding, and PDF merging, splitting, page operations, thumbnails, password handling, compression, enlargement, and output safety.
+The suite covers ZIP archives, File Sorter behavior, File Converter format detection and conversions, OCR input/output, File Cleaner criteria and cleanup modes, QR generation and scan decoding, PDF merging, splitting, page operations, thumbnails, password handling, compression, enlargement, output safety, and Image Toolkit resize, crop, conversion, metadata, compression, enlargement, and batch-result behavior.
 
 ## Project Structure
 
@@ -375,7 +398,10 @@ main/
 │   │   ├── qr_code_generator/
 │   │   │   ├── ui/
 │   │   │   └── services/
-│   │   └── pdf_toolkit/
+│   │   ├── pdf_toolkit/
+│   │   │   ├── ui/
+│   │   │   └── services/
+│   │   └── image_toolkit/
 │   │       ├── ui/
 │   │       └── services/
 │   ├── shared/
@@ -389,13 +415,14 @@ main/
         ├── ocr/
         ├── file_cleaner/
         ├── qr_code_generator/
-        └── pdf_toolkit/
+        ├── pdf_toolkit/
+        └── image_toolkit/
 ```
 
 ## Development Status
 
-**Current Stage:** Application Foundation, ZIP Tools, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, and PDF Toolkit
+**Current Stage:** Application Foundation, ZIP Tools, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, PDF Toolkit, and Image Toolkit
 
-The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, PDF Toolkit, background processing, file safety checks, and automated module tests are implemented and verified.
+The application window, horizontal module navigation, ZIP Maker, ZIP Extractor, File Sorter, File Converter, OCR, File Cleaner, QR Code Generator, PDF Toolkit, Image Toolkit, background processing, file safety checks, and automated module tests are implemented and verified.
 
 Remaining utility modules will be developed and tested incrementally.
